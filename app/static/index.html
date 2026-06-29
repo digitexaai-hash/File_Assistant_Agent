@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI File Assistant Agent | Multi-Format Document Intelligence</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
+    <link rel="stylesheet" href="/static/css/styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation & Files Panel -->
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="logo-icon"><i class="fa-solid fa-brain-circuit"></i></div>
+                <div class="brand-text">
+                    <h1>File Assistant</h1>
+                    <span class="badge">AI AGENT v1.0</span>
+                </div>
+            </div>
+
+            <!-- Upload Box -->
+            <div class="upload-section">
+                <div class="drop-zone" id="dropZone">
+                    <i class="fa-solid fa-cloud-arrow-up upload-icon"></i>
+                    <p class="upload-title">Drop files or <span>browse</span></p>
+                    <p class="upload-hint">Supports PDF, DOCX, TXT, CSV, XLSX</p>
+                    <input type="file" id="fileInput" multiple accept=".pdf,.docx,.txt,.csv,.xlsx,.xls,.md" hidden>
+                </div>
+                <div id="uploadProgress" class="upload-progress hidden">
+                    <div class="spinner"></div>
+                    <span>Parsing & Indexing documents...</span>
+                </div>
+            </div>
+
+            <!-- Active Files List -->
+            <div class="files-section">
+                <div class="section-header">
+                    <h3>Loaded Documents (<span id="fileCount">0</span>)</h3>
+                </div>
+                <div class="file-list" id="fileList">
+                    <div class="empty-files">
+                        <i class="fa-regular fa-folder-open"></i>
+                        <p>No documents loaded. Upload files to get started.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Supported Formats Pills -->
+            <div class="supported-formats">
+                <span class="format-pill pdf"><i class="fa-regular fa-file-pdf"></i> PDF</span>
+                <span class="format-pill docx"><i class="fa-regular fa-file-word"></i> DOCX</span>
+                <span class="format-pill txt"><i class="fa-regular fa-file-lines"></i> TXT</span>
+                <span class="format-pill csv"><i class="fa-solid fa-file-csv"></i> CSV</span>
+                <span class="format-pill excel"><i class="fa-regular fa-file-excel"></i> XLSX</span>
+            </div>
+        </aside>
+
+        <!-- Main Chat & Workspace Area -->
+        <main class="workspace">
+            <header class="workspace-header">
+                <div class="header-title">
+                    <h2>Multi-Format Agent Intelligence</h2>
+                    <p>Ask questions, analyze statistical trends, extract summaries across uploaded documents</p>
+                </div>
+                <div class="engine-indicator" id="engineStatus">
+                    <span class="status-dot online"></span>
+                    <span class="engine-text">Agent System Ready</span>
+                </div>
+            </header>
+
+            <!-- Quick Suggestions Banner -->
+            <div class="suggestions-bar hidden" id="suggestionsBar">
+                <span class="suggestions-label"><i class="fa-solid fa-wand-magic-sparkles"></i> Quick Queries:</span>
+                <button class="suggestion-chip" onclick="sendQuickQuery('Summarize key insights across all uploaded files.')">Summarize All</button>
+                <button class="suggestion-chip" onclick="sendQuickQuery('Extract statistical trends and numbers from data sheets.')">Analyze Data Trends</button>
+                <button class="suggestion-chip" onclick="sendQuickQuery('What are the key action items or structural points?')">Key Action Items</button>
+            </div>
+
+            <!-- Chat Message Feed -->
+            <div class="chat-feed" id="chatFeed">
+                <div class="welcome-card">
+                    <div class="welcome-icon"><i class="fa-solid fa-robot"></i></div>
+                    <h3>Welcome to File Assistant Agent</h3>
+                    <p>I am your autonomous document intelligence agent. Upload your multi-format files to unlock instant reasoning, semantic queries, and data extraction.</p>
+                    <div class="feature-grid">
+                        <div class="feature-item">
+                            <i class="fa-solid fa-bolt"></i>
+                            <span>Deep Document Parsing</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fa-solid fa-chart-pie"></i>
+                            <span>Tabular & Statistical Analysis</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fa-solid fa-comments"></i>
+                            <span>Multi-Turn Contextual QA</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Input Bar -->
+            <div class="chat-input-container">
+                <form class="input-form" id="chatForm">
+                    <textarea id="chatInput" placeholder="Ask anything about your files... (Shift+Enter for new line)" rows="1"></textarea>
+                    <button type="submit" id="sendBtn" class="send-btn" disabled>
+                        <i class="fa-solid fa-paper-plane"></i>
+                    </button>
+                </form>
+            </div>
+        </main>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>

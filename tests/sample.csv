@@ -1,0 +1,5 @@
+ID,Department,Quarter,Revenue,Status
+101,AI Engineering,Q1,150000,Completed
+102,Product Ops,Q1,95000,Completed
+103,AI Engineering,Q2,210000,In Progress
+104,Cloud Infrastructure,Q2,180000,Planned

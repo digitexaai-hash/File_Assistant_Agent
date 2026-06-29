@@ -1,0 +1,3 @@
+Project Titan Strategy Document
+Key Goals: Expand global agentic workflows, increase test coverage to 95%, and implement multi-format document RAG.
+Target Completion: Q3 2026.
